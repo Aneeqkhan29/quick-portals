@@ -1,0 +1,56 @@
+#board.quick-portals-placing {
+  cursor: crosshair !important;
+}
+
+.quick-portals-placement {
+  position: fixed;
+  z-index: 60;
+  bottom: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #5d6967;
+  border-radius: 0.5rem;
+  background: #1b2224;
+  color: #f4f6f5;
+  box-shadow: 0 3px 14px #0008;
+}
+
+.quick-portals-placement button {
+  width: auto;
+  min-height: 1.75rem;
+  padding-inline: 0.65rem;
+  color: inherit;
+  background: #313c3e;
+  border: 1px solid #697674;
+}
+
+.quick-portals-placement button[hidden] {
+  display: none;
+}
+
+.quick-portals-placement button:focus-visible {
+  outline: 2px solid #8bd9ce;
+  outline-offset: 2px;
+}
+
+.quick-portals-settings-header {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-border, #707070);
+}
+
+.quick-portals-settings-header h3,
+.quick-portals-settings-header .hint {
+  margin: 0;
+}
