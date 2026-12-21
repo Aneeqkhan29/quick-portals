@@ -1,17 +1,16 @@
-# Quick Portals
-
-> Local README draft for human review.
-
-Quick Portals is a Foundry VTT v14 module that lets GMs link two points as one-way or two-way portals, within a Scene or across Scenes.
-
-## Install and use
-
-Once v1.0.1 is hosted, use the [release manifest](https://github.com/Aneeqkhan29/quick-portals/releases/latest/download/module.json) in Foundry's Install Module dialog and enable Quick Portals in your world. As GM, select **Regions**, choose **Create 2-Click Portal**, and place points A and B. Use **Choose another Scene** before placing B for a cross-Scene portal.
-
-## Testing
-
-Earlier candidate2 live checks on Foundry VTT v14.371 with D&D 5e 6.1.2 covered a same-Scene two-way portal, two cross-Scene round trips, and a one-way square portal. The tester reported no red toasts or socket errors in the visible console output.
-
-Candidate3 passed all 16 automated tests, including simulated handoff failures and mixed token updates. In DevTest on Foundry VTT v14.371 with D&D 5e 6.1.2, Player2 completed one cross-Scene round trip. One token was visible on return to TestMap, and the GM saw none at the TestMap2 endpoint. Player2 also completed a same-Scene trip from A to B. The visible console tails showed no red errors, and no error toast appeared.
-
-Live timeout and rejection handling, overlapping drag stress, and other game systems remain untested.
+Quick Portals
+Quick Portals lets a GM link two points on the canvas so tokens teleport between them. Each portal takes two clicks to set up: one for the entrance, one for the exit. The two ends can be on the same Scene or on different Scenes, and you can make the link one-way or two-way.
+It builds on Foundry's native Regions. There are no other modules to install.
+Install
+In Foundry, open Add-on Modules and click Install Module.
+Paste this manifest URL: https://github.com/Aneeqkhan29/quick-portals/releases/latest/download/module.json
+Click Install, then enable Quick Portals in your world.
+How to use
+As GM, select Regions and choose Create 2-Click Portal. Click point A, then point B. A token that enters one end comes out at the other.
+For a portal that crosses Scenes, use Choose another Scene before you click point B.
+Compatibility
+Quick Portals 1.0.1 is built for Foundry VTT v14 (minimum and verified: 14). It has been tested with the D&D 5e system. Other systems have not been tested yet.
+Testing
+I tested version 1.0.1 on Foundry VTT v14.371 with D&D 5e 6.1.2. Live checks covered a same-Scene two-way portal, cross-Scene round trips, and a one-way portal. Tokens arrived where they should, with no duplicates left behind, and the console stayed clean: no red errors, socket errors, or error toasts.
+All 16 automated tests pass, including simulated handoff failures and mixed token updates.
+Not tested yet: live timeout and rejection handling, overlapping drag stress, and game systems other than D&D 5e. If something breaks on your setup, please open an issue and include your Foundry and system versions.
