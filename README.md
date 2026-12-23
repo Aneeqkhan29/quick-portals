@@ -16,3 +16,9 @@ Testing
 I tested version 1.0.1 on Foundry VTT v14.371 with D&D 5e 6.1.2. Live checks covered a same-Scene two-way portal, cross-Scene round trips, and a one-way portal. Tokens arrived where they should, with no duplicates left behind, and the console stayed clean: no red errors, socket errors, or error toasts.
 All 16 automated tests pass, including simulated handoff failures and mixed token updates.
 Not tested yet: live timeout and rejection handling, overlapping drag stress, and game systems other than D&D 5e. If something breaks on your setup, please open an issue and include your Foundry and system versions.
+
+## Community and support
+
+[Join the Discord](https://discord.gg/RD55Rwga9)
+
+[Support me on Patreon](https://www.patreon.com/cw/novascripts)
