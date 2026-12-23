@@ -22,11 +22,11 @@ For a portal that crosses Scenes, use Choose another Scene before you click poin
 
 ## Compatibility
 
-Quick Portals 1.0.1 is built for Foundry VTT v14 (minimum and verified: 14). It has been tested with the D&D 5e system. Other systems have not been tested yet.
+Quick Portals is built for Foundry VTT v14 (minimum and verified: 14). It has been tested with the D&D 5e system. Other systems have not been tested yet.
 
 ## Testing
 
-I tested version 1.0.1 on Foundry VTT v14.371 with D&D 5e 6.1.2. Live checks covered a same-Scene two-way portal, cross-Scene round trips, and a one-way portal. Tokens arrived where they should, with no duplicates left behind, and the console stayed clean: no red errors, socket errors, or error toasts.
+I tested Quick Portals on Foundry VTT v14.371 with D&D 5e 6.1.2. Live checks covered a same-Scene two-way portal, cross-Scene round trips, and a one-way portal. Tokens arrived where they should, with no duplicates left behind, and the console stayed clean: no red errors, socket errors, or error toasts.
 
 All 16 automated tests pass, including simulated handoff failures and mixed token updates.
 
