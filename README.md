@@ -34,6 +34,6 @@ Not tested yet: live timeout and rejection handling, overlapping drag stress, an
 
 ## Community and support
 
-[Join the Discord](https://discord.gg/RD55Rwga9)
+[Join the Discord](https://discord.gg/hVHTsyXhCC)
 
 [Support me on Patreon](https://www.patreon.com/cw/novascripts)
