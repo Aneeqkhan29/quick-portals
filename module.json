@@ -2,7 +2,7 @@
   "id": "quick-portals",
   "title": "Quick Portals",
   "description": "Create linked native teleport regions in two canvas clicks.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -15,7 +15,7 @@
   ],
   "url": "https://github.com/Aneeqkhan29/quick-portals",
   "manifest": "https://github.com/Aneeqkhan29/quick-portals/releases/latest/download/module.json",
-  "download": "https://github.com/Aneeqkhan29/quick-portals/releases/download/v1.0.1/quick-portals-1.0.1.zip",
+  "download": "https://github.com/Aneeqkhan29/quick-portals/releases/download/v1.0.2/quick-portals-1.0.2.zip",
   "readme": "https://github.com/Aneeqkhan29/quick-portals#readme",
   "bugs": "https://github.com/Aneeqkhan29/quick-portals/issues"
 }
