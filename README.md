@@ -1,3 +1,5 @@
+![Quick Portals demo: two clicks create a portal, then a token teleports through it](assets/quick-portals-demo.gif)
+
 Quick Portals
 Quick Portals lets a GM link two points on the canvas so tokens teleport between them. Each portal takes two clicks to set up: one for the entrance, one for the exit. The two ends can be on the same Scene or on different Scenes, and you can make the link one-way or two-way.
 It builds on Foundry's native Regions. There are no other modules to install.
