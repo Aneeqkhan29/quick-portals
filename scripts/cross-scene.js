@@ -5,7 +5,6 @@ const QUERY_TIMEOUT = 8000;
 const LOCK_TIMEOUT = 30000;
 const STALE_DRAG_TIMEOUT = 30000;
 const cancelled = Symbol("Portal movement superseded");
-// Draft UI text for human authorship before Foundry submission.
 const HANDOFF_WARNING = "Quick Portals could not confirm a safe transfer. Check with your GM before trying again.";
 
 /**
