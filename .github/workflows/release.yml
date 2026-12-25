@@ -1,0 +1,20 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(jq -r .id module.json)
+          version=$(jq -r .version module.json)
+          test "$GITHUB_REF_NAME" = "v$version"
+          zip -r "$id-$version.zip" module.json LICENSE README.md CHANGELOG.md scripts styles
+          gh release create "$GITHUB_REF_NAME" module.json "$id-$version.zip" --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md

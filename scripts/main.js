@@ -3,9 +3,15 @@ import {
 } from "./regions.js";
 import { registerSettings, renderSettingsHeader } from "./settings.js";
 import { installCrossSceneHandoff } from "./cross-scene.js";
+import { clearPortalEffects, refreshPortalEffects } from "./effects.js";
+import { closePortalBar, createToggle, listenForPortalClicks, refreshPortalBar } from "./controls.js";
 
 class PortalPlacement {
   #session = null;
+
+  get active() {
+    return Boolean(this.#session);
+  }
 
   toggle() {
     if (!game.user.isGM) return;
@@ -14,6 +20,7 @@ class PortalPlacement {
       return;
     }
     if (!canvas.ready || canvas.loading || !canvas.level) return;
+    closePortalBar();
 
     const controller = new AbortController();
     const hud = document.createElement("div");
@@ -22,6 +29,7 @@ class PortalPlacement {
     hud.setAttribute("aria-label", "Quick Portals placement");
     hud.innerHTML = `
       <span class="quick-portals-status" role="status"></span>
+      <span class="quick-portals-toggles"></span>
       <button type="button" data-destination hidden>Choose another Scene</button>
       <button type="button" data-cancel>Cancel</button>
     `;
@@ -30,11 +38,14 @@ class PortalPlacement {
       settings: {
         radius: game.settings.get(MODULE_ID, "radius"),
         shape: game.settings.get(MODULE_ID, "shape"),
-        twoWay: game.settings.get(MODULE_ID, "twoWay")
+        twoWay: game.settings.get(MODULE_ID, "twoWay"),
+        visible: game.settings.get(MODULE_ID, "visible"),
+        askFirst: game.settings.get(MODULE_ID, "askFirst")
       }
     };
     hud.querySelector("[data-destination]").addEventListener("click", () => this.#chooseScene(session));
     hud.querySelector("[data-cancel]").addEventListener("click", () => this.#finish());
+    this.#renderToggles(session);
     document.body.append(hud);
     canvas.app.view.classList.add("quick-portals-placing");
     this.#updateStatus(session, "Click Point A on the map.");
@@ -56,6 +67,19 @@ class PortalPlacement {
     const session = this.#session;
     if (!session || session.saving || (session.switching && session.switching === nextScene)) return;
     this.#finish();
+  }
+
+  /** The choices for this portal. They are remembered for the next one. */
+  #renderToggles(session) {
+    const { settings } = session;
+    session.hud.querySelector(".quick-portals-toggles").replaceChildren(...["twoWay", "visible", "askFirst"].map(name =>
+      createToggle(name, settings[name], () => {
+        if (session.saving) return;
+        settings[name] = !settings[name];
+        this.#renderToggles(session);
+        session.hud.querySelector(`[data-toggle="${name}"]`).focus();
+        game.settings.set(MODULE_ID, name, settings[name]).catch(error => this.#reportError(error));
+      })));
   }
 
   #updateStatus(session, message) {
@@ -208,7 +232,7 @@ class PortalPlacement {
 const placement = new PortalPlacement();
 
 Hooks.once("init", () => {
-  registerSettings();
+  registerSettings(refresh);
   installCrossSceneHandoff({
     client: { get user() { return game.user; }, get users() { return game.users; }, queries: CONFIG.queries },
     backend: CONFIG.DatabaseBackend,
@@ -236,13 +260,29 @@ Hooks.on("getSceneControlButtons", controls => {
   };
 });
 
-Hooks.on("canvasReady", refreshPortalLabels);
+function refresh() {
+  refreshPortalLabels();
+  refreshPortalEffects();
+}
+
+Hooks.once("ready", () => listenForPortalClicks(() => placement.active));
+Hooks.on("canvasReady", refresh);
 Hooks.on("canvasTearDown", (_canvas, options) => {
   placement.onCanvasTearDown(options?.nextScene);
+  closePortalBar();
   clearPortalLabels();
+  clearPortalEffects();
 });
-for (const hook of ["createRegion", "updateRegion", "deleteRegion"]) {
-  Hooks.on(hook, region => {
-    if (region.parent === canvas.scene) refreshPortalLabels();
+for (const action of ["create", "update", "delete"]) {
+  Hooks.on(`${action}Region`, region => {
+    // A portal can lead to another Scene, so a change there can matter here too
+    if (!region.getFlag(MODULE_ID, "endpoint")) return;
+    refresh();
+    refreshPortalBar(action === "delete" ? region : undefined);
+  });
+  Hooks.on(`${action}RegionBehavior`, behavior => {
+    if (!behavior.parent?.getFlag(MODULE_ID, "endpoint")) return;
+    refresh();
+    refreshPortalBar();
   });
 }

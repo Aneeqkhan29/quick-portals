@@ -1,6 +1,6 @@
-import { MODULE_ID, refreshPortalLabels } from "./regions.js";
+import { MODULE_ID } from "./regions.js";
 
-export function registerSettings() {
+export function registerSettings(refresh) {
   const { NumberField } = foundry.data.fields;
   const worldSetting = { scope: "world", config: true };
 
@@ -31,8 +31,11 @@ export function registerSettings() {
     hint: "Display a small A or B over each Quick Portals endpoint on the canvas.",
     type: Boolean,
     default: true,
-    onChange: refreshPortalLabels
+    onChange: refresh
   });
+  // Remembered from the placement bar
+  game.settings.register(MODULE_ID, "visible", { scope: "world", config: false, type: Boolean, default: true });
+  game.settings.register(MODULE_ID, "askFirst", { scope: "world", config: false, type: Boolean, default: false });
 }
 
 export function renderSettingsHeader(_application, element) {

@@ -54,3 +54,20 @@
 .quick-portals-settings-header .hint {
   margin: 0;
 }
+
+.quick-portals-toggles {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.quick-portals-placement .quick-portals-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+}
+
+.quick-portals-placement .quick-portals-icon[aria-pressed="true"] {
+  color: #14201e;
+  background: #8bd9ce;
+  border-color: #8bd9ce;
+}
